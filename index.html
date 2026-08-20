@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dayline — Personal Activity &amp; Deadline Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark">✦</div>
+          <div>
+            <h1>Dayline</h1>
+            <p>Personal activity &amp; deadline manager</p>
+          </div>
+        </div>
+        <span class="storage-note">Stored locally in your browser</span>
+      </header>
+
+      <main class="layout">
+        <!-- Left panel -->
+        <section class="panel create-panel">
+          <form id="createForm">
+            <h2 class="panel-title">New activity</h2>
+
+            <div class="field">
+              <label for="title">Task title</label>
+              <input id="title" type="text" required placeholder="e.g. Submit quarterly report" />
+            </div>
+
+            <div class="field">
+              <label for="deadline">Deadline</label>
+              <input id="deadline" type="datetime-local" required />
+            </div>
+
+            <div class="field">
+              <label>Priority</label>
+              <div class="segmented" id="priorityGroup" role="radiogroup" aria-label="Priority">
+                <label class="seg-option is-active" data-value="High" data-color="#C75B4E" style="--seg:#C75B4E">
+                  <input type="radio" name="priority" value="High" checked />
+                  <span class="dot"></span> High
+                </label>
+                <label class="seg-option" data-value="Medium" data-color="#D9A03C" style="--seg:#D9A03C">
+                  <input type="radio" name="priority" value="Medium" />
+                  <span class="dot"></span> Medium
+                </label>
+                <label class="seg-option" data-value="Low" data-color="#6F93AD" style="--seg:#6F93AD">
+                  <input type="radio" name="priority" value="Low" />
+                  <span class="dot"></span> Low
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Add activity</button>
+              <button type="button" id="clearBtn" class="btn btn-ghost">Clear</button>
+            </div>
+          </form>
+
+          <div id="alerts"></div>
+
+          <div class="list-head">
+            <h2 class="panel-title">Active activities</h2>
+            <span id="taskCount" class="count-chip">0</span>
+          </div>
+          <div id="taskList" class="task-list"></div>
+        </section>
+
+        <!-- Right panel -->
+        <section class="panel calendar-panel">
+          <div id="calendar"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal-overlay hidden" aria-hidden="true">
+      <div class="modal-window" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <div>
+            <h3 id="modalTitle"></h3>
+            <div class="modal-sub">
+              <span id="modalStatus" class="badge badge-pending"></span>
+              <span id="modalCountdown"></span>
+            </div>
+          </div>
+          <button id="closeModal" class="modal-close" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label for="modalNotes">Notes</label>
+            <textarea id="modalNotes" rows="4" placeholder="Add notes…"></textarea>
+          </div>
+          <div class="field">
+            <label for="modalImageInput">Image (optional)</label>
+            <input id="modalImageInput" type="file" accept="image/*" class="file-input" />
+            <div id="modalImageWrap">
+              <img id="modalImage" alt="" class="modal-image" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="updateTask" class="btn btn-primary">Update task</button>
+          <button id="toggleComplete" class="btn btn-complete">Mark as Completed</button>
+          <button id="deleteTask" class="btn btn-danger">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
